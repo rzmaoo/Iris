@@ -1,7 +1,7 @@
 plugins {
     id("java")
     id("idea")
-    id("fabric-loom") version "1.11.4"
+    id("fabric-loom") version "1.13-SNAPSHOT"
     id("com.github.gmazzo.buildconfig") version "5.3.5"
 }
 

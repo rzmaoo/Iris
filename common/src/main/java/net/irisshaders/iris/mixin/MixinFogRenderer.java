@@ -24,7 +24,7 @@ public class MixinFogRenderer {
 	@Inject(method = "setupFog", at = @At("HEAD"))
 	private void iris$setupLegacyWaterFog(Camera camera, int i, boolean bl, DeltaTracker deltaTracker, float f, ClientLevel clientLevel, CallbackInfoReturnable<Vector4f> cir) {
 		if (camera.getFluidInCamera() == FogType.WATER) {
-			Entity entity = camera.getEntity();
+			Entity entity = camera.entity();
 
 			float density = 0.05F;
 
@@ -32,9 +32,10 @@ public class MixinFogRenderer {
 				density -= localPlayer.getWaterVision() * localPlayer.getWaterVision() * 0.03F;
 				Holder<Biome> biome = localPlayer.level().getBiome(localPlayer.blockPosition());
 
-				if (biome.is(BiomeTags.HAS_CLOSER_WATER_FOG)) {
-					density += 0.005F;
-				}
+				// TODO: not supported (1.21.11+)
+				//if (biome.is(BiomeTags.HAS_CLOSER_WATER_FOG)) {
+				//	density += 0.005F;
+				//}
 			}
 
 			CapturedRenderingState.INSTANCE.setFogDensity(density);
